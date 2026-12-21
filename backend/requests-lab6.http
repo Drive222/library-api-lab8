@@ -1,0 +1,47 @@
+### Лабораторная работа 6 — примеры для IntelliJ HTTP Client
+### Сначала задайте переменные окружения, запустите приложение.
+@host = http://localhost:8080
+@token = REPLACE_WITH_REAL_ACCESS_TOKEN
+
+### 1. Публичный каталог (200)
+GET {{host}}/api/books?page=0&size=2&sort=title,asc
+
+### 2. Без токена GET readers -> 401
+GET {{host}}/api/readers
+
+### 3. Регистрация (201, один раз для данного имени)
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{"username":"student_lab6","password":"Student1234","fullName":"Тестовый студент","category":"STUDENT"}
+
+### 4. Логин пользователя
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"username":"student_lab6","password":"Student1234"}
+
+### 5. Подставьте реальный JWT в @token: личный кабинет (200 для READER)
+GET {{host}}/api/me
+Authorization: Bearer {{token}}
+
+### 6. Список своих выдач (200 для READER)
+GET {{host}}/api/me/loans
+Authorization: Bearer {{token}}
+
+### 7. Чужая операция для READER (403)
+GET {{host}}/api/readers
+Authorization: Bearer {{token}}
+
+### 8. Вход администратора: пароль замените на свой из ADMIN_PASSWORD
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"username":"admin_lab6","password":"REPLACE_WITH_ADMIN_PASSWORD"}
+
+### 9. После получения ADMIN токена укажите его в @token. Создание библиотекаря (201)
+POST {{host}}/api/admin/librarians
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"username":"librarian_lab6","password":"Librarian1234"}

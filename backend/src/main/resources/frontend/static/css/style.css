@@ -1,0 +1,223 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+    color: #202938;
+    font: 15px Arial, sans-serif
+}
+
+header {
+    background: #152b45;
+    color: white;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap
+}
+
+header .brand {
+    font-size: 21px;
+    font-weight: bold
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex: 1
+}
+
+a {
+    color: #1766a6;
+    text-decoration: none
+}
+
+header a {
+    color: white
+}
+
+.user {
+    display: flex;
+    align-items: center;
+    gap: 15px
+}
+
+.user form {
+    margin: 0
+}
+
+.linkbtn {
+    background: transparent;
+    padding: 0;
+    color: white
+}
+
+main {
+    max-width: 1100px;
+    margin: 38px auto;
+    padding: 0 22px;
+    min-height: 65vh
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0 0 24px
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px
+}
+
+.heading p {
+    color: #687789
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e0e6ed;
+    border-radius: 12px;
+    padding: 26px;
+    margin: 20px 0;
+    box-shadow: 0 4px 18px #1b35500a
+}
+
+.formpanel {
+    max-width: 620px;
+    margin: 30px auto
+}
+
+.filters, form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap
+}
+
+.filters {
+    margin: 18px 0
+}
+
+input {
+    padding: 11px 13px;
+    border: 1px solid #cbd5df;
+    border-radius: 7px;
+    min-width: 180px;
+    flex: 1
+}
+
+label {
+    display: block;
+    width: 100%;
+    font-weight: 600;
+    margin: 10px 0
+}
+
+label input {
+    display: block;
+    width: 100%;
+    margin-top: 7px
+}
+
+button, .button {
+    background: #1766a6;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 17px;
+    cursor: pointer;
+    display: inline-block
+}
+
+button:hover, .button:hover {
+    background: #0e4d82
+}
+
+.danger {
+    background: #b63838
+}
+
+.small {
+    padding: 7px 10px;
+    font-size: 12px
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white
+}
+
+th, td {
+    text-align: left;
+    padding: 13px;
+    border-bottom: 1px solid #e8edf2
+}
+
+th {
+    background: #f7f9fb;
+    color: #536477
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 0
+}
+
+.pagination div, .actions {
+    display: flex;
+    gap: 18px
+}
+
+.error, .overdue {
+    color: #bd3030
+}
+
+.success {
+    color: #17834c
+}
+
+.eyebrow {
+    color: #6a7e91;
+    font-size: 12px;
+    letter-spacing: 2px
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    padding: 28px
+}
+
+.login {
+    display: grid;
+    place-items: center;
+    min-height: 100vh
+}
+
+.login .panel {
+    width: min(420px, 90vw)
+}
+
+.login button {
+    width: 100%;
+    margin-top: 15px
+}
+
+form button {
+    align-self: center
+}
+
+.cover {
+    float: right;
+    max-width: 180px;
+    max-height: 260px;
+    object-fit: contain;
+    margin: 0 0 20px 24px;
+    border-radius: 8px
+}

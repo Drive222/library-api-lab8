@@ -1,0 +1,27 @@
+@base = http://localhost:8080
+
+### Пагинация
+GET {{base}}/api/books?page=0&size=2&sort=title,asc
+
+### Ошибка сортировки 400
+GET {{base}}/api/books?sort=isbn,asc
+
+### Спецификации
+GET {{base}}/api/books/search?title=Java&yearFrom=2018&available=true&page=0&size=10
+
+### Выдачи
+GET {{base}}/api/loans?status=ACTIVE&page=0&size=10
+
+### Получить версию
+GET {{base}}/api/books/9785446109149
+
+### Обновить книгу: значение version возьми из предыдущего GET
+PUT {{base}}/api/books/9785446109149
+Content-Type: application/json
+
+{
+  "title": "Java. Эффективное программирование — новая редакция",
+  "year": 2024,
+  "copies": 2,
+  "version": 0
+}

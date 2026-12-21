@@ -1,0 +1,2 @@
+<!DOCTYPE html><html xmlns:th="http://www.thymeleaf.org" lang="ru"><head th:replace="~{fragments/layout :: head('Каталог книг')}"></head><body><header th:replace="~{fragments/layout :: header}"></header><main><div class="heading"><div><h1>Каталог книг</h1><p>Найдите нужную книгу в библиотеке</p></div><a class="button" th:if="${isStaff}" th:href="@{/books/new}">＋ Добавить книгу</a></div>
+<div th:replace="~{books/table :: table}"></div></main><footer th:replace="~{fragments/layout :: footer}"></footer></body></html>

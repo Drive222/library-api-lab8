@@ -1,0 +1,61 @@
+@base = http://localhost:8080
+
+### 1. Каталог из PostgreSQL
+GET {{base}}/api/books
+
+### 2. Поиск без учёта регистра
+GET {{base}}/api/books?q=java
+
+### 3. Читатели
+GET {{base}}/api/readers
+
+### 4. Проверка отката (вторая книга отсутствует; до и после сравни число выдач)
+POST {{base}}/api/loans/batch
+Content-Type: application/json
+
+{"cardNumber":"R-00002","isbns":["9785170906302","9789999999999"]}
+
+### 5. Выдать книгу (при первом выполнении 201)
+POST {{base}}/api/loans
+Content-Type: application/json
+
+{"cardNumber":"R-00001","isbn":"9785446109149"}
+
+### 6. Все выдачи
+GET {{base}}/api/loans
+
+### 7. Успешная пакетная выдача (если книги доступны)
+POST {{base}}/api/loans/batch
+Content-Type: application/json
+
+{"cardNumber":"R-00002","isbns":["9785170906302","9785446111012"]}
+
+### 8. Популярные книги
+GET {{base}}/api/reports/top?n=5
+
+### 9. Выдачи по категориям
+GET {{base}}/api/reports/by-category
+
+### 10. Авторы
+GET {{base}}/api/reports/authors
+
+### 11. Просроченные выдачи
+GET {{base}}/api/loans?overdue=true
+
+
+###
+### Добавить книгу
+POST http://localhost:8080/api/books
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbiIsImV4cCI6MTc5NzA3ODM1MSwiaWF0IjoxNzk3MDc3NDUxLCJyb2xlcyI6WyJBRE1JTiJdfQ.R4mB8ZowcA6IUkNaXT8qBjADTkjwwNBmkaToiomlZhk
+
+{
+  "isbn": "9780140328721",
+  "title": "Название книги11",
+  "authors": ["Автор книги"],
+  "year": 2024,
+  "copies": 3
+}
+
+###
+GET http://localhost:8080/api/books/9780140328721/details

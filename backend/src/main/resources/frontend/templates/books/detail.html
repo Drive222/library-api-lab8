@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Карточка книги')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main><p><a th:href="@{/books}">← Каталог</a></p>
+    <div class="panel"><p class="success" th:if="${success}" th:text="${success}"></p>
+        <p class="eyebrow">КАРТОЧКА КНИГИ</p>
+        <h1 th:text="${book.title}"></h1><img class="cover" th:src="@{/api/books/{isbn}/cover(isbn=${book.isbnValue})}"
+                                              alt="Обложка книги" onerror="this.style.display='none'">
+        <p><b>Автор(ы):</b> <span th:text="${#strings.listJoin(book.authors.![name], ', ')}"></span></p>
+        <p><b>Год издания:</b> <span th:text="${book.year}"></span></p>
+        <p><b>ISBN:</b> <span th:text="${book.isbnValue}"></span></p>
+        <p><b>Свободно экземпляров:</b> <span th:text="${available}"></span></p>
+        <div class="actions"><a class="button" th:if="${isStaff}"
+                                th:href="@{/books/{isbn}/edit(isbn=${book.isbnValue})}">Редактировать</a><a
+                th:href="@{/books}">Вернуться в каталог</a></div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:fragment="head(title)">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="_csrf" th:content="${_csrf.token}"><meta name="_csrf_header" th:content="${_csrf.headerName}">
+<title th:text="${title}">Library</title><link rel="stylesheet" th:href="@{/css/style.css}">
+<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.1.1/bundles/stomp.umd.min.js"></script>
+<script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<header th:fragment="header">
+ <div class="brand">📚 Library</div><nav><a th:href="@{/books}">Каталог</a>
+ <a th:if="${isStaff}" th:href="@{/loans}">Выдачи</a>
+ <a th:if="${isStaff}" th:href="@{/reports}">Отчёты</a>
+ <a th:if="${isReader}" th:href="@{/me/loans}">Мои книги</a></nav>
+ <div class="user"><span th:text="${username}"></span><form th:action="@{/logout}" method="post"><button class="linkbtn">Выйти</button></form></div>
+</header>
+<footer th:fragment="footer">Информационная система библиотеки · Лабораторная работа № 8</footer>
+</body></html>

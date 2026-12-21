@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head th:replace="~{fragments/layout :: head('Отчёты')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main>
+    <h1>Отчёты</h1>
+
+    <div class="panel">
+        <h2>Отчёт о просроченных выдачах</h2>
+
+        <p>
+            Здесь можно сформировать CSV-отчёт со списком книг,
+            которые читатели не вернули в установленный срок.
+        </p>
+
+        <p th:if="${success}" class="success"
+           th:text="${success}"></p>
+
+        <p th:if="${error}" class="error"
+           th:text="${error}"></p>
+
+        <form th:action="@{/reports/generate}" method="post">
+            <button type="submit">Сформировать отчёт сейчас</button>
+        </form>
+
+        <div th:if="${reportFile != null}" style="margin-top: 20px;">
+            <p>Отчёт успешно создан:</p>
+
+            <a th:href="@{/reports/download/{filename}(filename=${reportFile})}">
+                Скачать CSV-файл
+            </a>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

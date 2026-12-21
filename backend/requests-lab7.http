@@ -1,0 +1,35 @@
+### Details from Open Library (replace ISBN with a valid ISBN in catalog)
+GET http://localhost:8080/api/books/9780140328721/details
+
+### Parallel ISBN details
+POST http://localhost:8080/api/books/details/batch
+Content-Type: application/json
+
+{"isbns":["9780140328721","9780140449136"]}
+
+### View counters
+GET http://localhost:8080/api/reports/views
+
+### List report files
+GET http://localhost:8080/api/reports/files
+
+### Download report
+GET http://localhost:8080/api/reports/files/overdue-2026-12-12.csv
+
+### Upload cover: multipart field file
+PUT http://localhost:8080/api/books/9780140328721/cover
+
+### Read cover / small thumbnail
+GET http://localhost:8080/api/books/9780140328721/cover?size=small
+
+### Delete cover
+DELETE http://localhost:8080/api/books/9780140328721/cover
+
+### CSV import: multipart field file
+POST http://localhost:8080/api/books/import
+
+### Benchmark sequential vs parallel for exactly 10 ISBNs
+POST http://localhost:8080/api/books/details/batch/benchmark
+Content-Type: application/json
+
+{"isbns":["9785446109149","9785170906302","9785446109606","9785446111012","9780140328721","9780140449136","9780306406157","9780743273565","9780132350884","9780596007983"]}
