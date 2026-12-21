@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class LibraryUtilsTest {
 
-    // ---------- average ----------
 
     @Test
     void averageOfSeveralValues() {
@@ -38,7 +37,6 @@ class LibraryUtilsTest {
         assertThrows(IllegalArgumentException.class, () -> LibraryUtils.average(null));
     }
 
-    // ---------- max ----------
 
     @Test
     void maxOfSeveralValues() {
@@ -65,7 +63,6 @@ class LibraryUtilsTest {
         assertThrows(IllegalArgumentException.class, () -> LibraryUtils.max(null));
     }
 
-    // ---------- sortedCopy ----------
 
     @Test
     void sortedCopySortsAscending() {
@@ -98,7 +95,6 @@ class LibraryUtilsTest {
         assertThrows(IllegalArgumentException.class, () -> LibraryUtils.sortedCopy(null));
     }
 
-    // ---------- normalizePhone ----------
 
     @Test
     void normalizePhoneFromLocalFormat() {

@@ -5,7 +5,7 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientResponseException;
 import java.lang.reflect.Method;
 
-/** Повторяет только временные ошибки: HTTP 5xx и ошибки доступа/тайм-аута. */
+// Повторяем только временные сбои Open Library.
 public class OpenLibraryRetryPredicate implements MethodRetryPredicate {
     @Override
     public boolean shouldRetry(Method method, Throwable throwable) {

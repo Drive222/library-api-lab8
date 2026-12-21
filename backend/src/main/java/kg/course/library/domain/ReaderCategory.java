@@ -24,12 +24,12 @@ public enum ReaderCategory {
         return maxItems;
     }
 
-    /** Лимит книг на руках для категории. */
+    // Сколько книг можно взять одновременно.
     public int maxBooks() {
         return maxItems;
     }
 
-    /** Дата возврата: дата выдачи плюс срок выдачи категории. */
+    // Срок считается от дня выдачи.
     public LocalDate dueDate(LocalDate issuedOn) {
         if (issuedOn == null) {
             throw new IllegalArgumentException("Дата выдачи не должна быть null");

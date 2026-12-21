@@ -22,7 +22,7 @@ public final class BookSpecifications {
         if (author == null || author.isBlank()) return (root, query, cb) -> cb.conjunction();
         String normalized = author.trim().toLowerCase(java.util.Locale.ROOT);
         return (root, query, cb) -> {
-            // EXISTS не создаёт дубликаты книг при нескольких авторах.
+            // Книга останется в результатах один раз, даже если совпало несколько авторов.
             Subquery<Long> sub = query.subquery(Long.class);
             var match = sub.from(Book.class);
             var joinedAuthor = match.join("authors");

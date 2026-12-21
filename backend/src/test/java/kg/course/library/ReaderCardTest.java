@@ -13,7 +13,6 @@ class ReaderCardTest {
         return new ReaderCard("R-00123", "Иванов Иван Иванович", maxItems);
     }
 
-    // ---------- создание ----------
 
     @Test
     void newCardHasNoItemsOnHand() {
@@ -53,7 +52,6 @@ class ReaderCardTest {
                 () -> new ReaderCard("R-00123", "Иванов Иван", -1));
     }
 
-    // ---------- выдача книг до лимита ----------
 
     @Test
     void takeIncreasesItemsOnHand() {
@@ -77,7 +75,6 @@ class ReaderCardTest {
         assertEquals(3, card.getItemsOnHand());
     }
 
-    // ---------- превышение лимита ----------
 
     @Test
     void takeOverLimitThrows() {
@@ -98,7 +95,6 @@ class ReaderCardTest {
         assertEquals(1, card.getItemsOnHand());
     }
 
-    // ---------- возврат ----------
 
     @Test
     void giveBackDecreasesItemsOnHand() {

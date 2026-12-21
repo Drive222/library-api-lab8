@@ -54,7 +54,7 @@ function Cover({ isbn, title, large = false }) {
           }
         }
       } catch {
-        // A missing remote record should only hide its image, not break the catalog.
+        // Если Open Library не нашёл книгу, просто показываем заглушку.
       }
     }
 
@@ -62,8 +62,7 @@ function Cover({ isbn, title, large = false }) {
   }
 
   function handleImageLoad(event) {
-    // Open Library returns a 1x1 transparent image when an ISBN cover is missing.
-    // The browser considers it loaded, so onError never runs and /details is skipped.
+    // Иногда вместо обложки приходит прозрачный пиксель — тогда пробуем cover ID.
     if (source === 1 && event.currentTarget.naturalWidth <= 1) {
       tryNextSource()
     }

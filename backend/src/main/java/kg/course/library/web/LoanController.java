@@ -48,7 +48,7 @@ public class LoanController {
             throw new IllegalArgumentException("page должен быть >= 0, а size от 1 до 100");
         }
         LocalDate today = LocalDate.now(clock);
-        // Старый параметр overdue поддерживаем для обратной совместимости с лабораторной №4.
+        // Оставляем старый параметр overdue для запросов из лабораторной 4.
         if (Boolean.TRUE.equals(overdue) && (status == null || status.isBlank())) status = "OVERDUE";
         return PageResponse.from(library.pageLoans(cardNumber, status, from, to, today, pageable),
                 loan -> LoanResponse.from(loan, today));

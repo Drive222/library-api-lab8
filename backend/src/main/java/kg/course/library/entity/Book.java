@@ -135,7 +135,7 @@ public class Book {
         this.catalogActive = false;
     }
 
-    /** Повторное добавление ранее удалённой книги с тем же ISBN. */
+    // Возвращаем скрытую книгу в каталог.
     public void restoreToCatalog(Book replacement) {
         if (replacement == null || !getIsbn().equals(replacement.getIsbn())) {
             throw new IllegalArgumentException("ISBN новой книги должен совпадать");

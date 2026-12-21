@@ -18,7 +18,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-// Интеграционные тесты запускаются только по явному указанию пароля тестовой БД.
+// Для интеграционных тестов нужна отдельная тестовая база.
 @EnabledIfEnvironmentVariable(named = "DB_TEST_PASSWORD", matches = ".+")
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:postgresql://localhost:5432/library_test",
@@ -161,7 +161,7 @@ class LibraryApiIntegrationTest {
     void injectionDemonstrationOnlyInTestDatabase() {
         String tautology = "' OR '1'='1";
         String union = "' UNION SELECT card_number, full_name, 0, 0 FROM readers --";
-        // Намеренно небезопасный запрос существует только в тесте учебной БД.
+        // Этот запрос проверяем только на тестовой базе.
         var all = jdbc.sql("SELECT isbn, title, year, copies FROM books WHERE title = '" + tautology + "'")
                 .query(ReportRepository.BookSearchRow.class).list();
         assertEquals(4, all.size());

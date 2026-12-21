@@ -51,7 +51,7 @@ public class ReportRepository {
                 """).query(String.class).list();
     }
 
-    // Задание 7: безопасный поиск. Значение не является частью SQL-кода.
+    // Значение поиска передаём отдельно от SQL-запроса.
     public record BookSearchRow(String isbn, String title, int year, int copies) {}
 
     public List<BookSearchRow> searchBooksByTitle(String title) {

@@ -32,7 +32,7 @@ public class BookDetailsBatchController {
         return results;
     }
 
-    /** Отдельный benchmark, чтобы последовательный замер не нарушал 5-секундный лимит batch API. */
+    // Этот замер идёт отдельно, чтобы не упираться в лимит batch-запроса.
     @PostMapping("/batch/benchmark")
     public BatchBenchmarkResult benchmark(@Valid @RequestBody BookDetailsBatchRequest request) {
         if (request.isbns().size() != 10) {

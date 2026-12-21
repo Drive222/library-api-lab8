@@ -36,7 +36,7 @@ class LoanControllerTest {
         Book book = new Book(new Isbn("9785446109149"), "Java", List.of(new Author("Блох")), 2019, 2);
         Reader reader = new Reader("R-00001", "Студент", ReaderCategory.STUDENT);
         Loan loan = new Loan(book, reader, LocalDate.of(2026,3,10), LocalDate.of(2026,3,24));
-        // В @WebMvcTest нет сохранения в базу, поэтому задаём ID тестового объекта вручную.
+        // Здесь база не запускается, поэтому ID задаём вручную.
         ReflectionTestUtils.setField(loan, "id", 1L);
         return loan;
     }

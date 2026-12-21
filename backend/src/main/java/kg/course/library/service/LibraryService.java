@@ -56,10 +56,6 @@ public class LibraryService {
         this.eventPublisher = eventPublisher;
     }
 
-    // ========================================
-    // 1. Работа с книгами
-    // ========================================
-
     @Transactional
     @PreAuthorize("hasAnyRole('LIBRARIAN','ADMIN')")
     public Book addBook(
@@ -185,7 +181,7 @@ public class LibraryService {
             throw new IllegalStateException("Количество экземпляров меньше числа активных выдач: " + active);
         }
         book.updateDetails(title, year, copies);
-        // flush нужен, чтобы проверить конфликт @Version до формирования HTTP-ответа.
+        // Сохраняем сразу, чтобы поймать конфликт версии до ответа.
         return bookRepository.saveAndFlush(book);
     }
 
@@ -226,18 +222,13 @@ public class LibraryService {
                             + ": есть активные выдачи");
         }
 
-        // Если книга уже выдавалась, сохраняем запись для истории и внешнего ключа.
-        // Снаружи это обычное удаление из каталога (204, затем GET -> 404).
+        // Если книга уже выдавалась, скрываем её из каталога, но оставляем историю.
         if (loanRepository.existsByBook_Isbn(isbn.value())) {
             book.archiveFromCatalog();
         } else {
             bookRepository.delete(book);
         }
     }
-
-    // ========================================
-    // 2. Работа с читателями
-    // ========================================
 
     @Transactional
     @PreAuthorize("hasAnyRole('LIBRARIAN','ADMIN')")
@@ -278,10 +269,6 @@ public class LibraryService {
         return readerRepository.findAll();
     }
 
-    // ========================================
-    // 3. Работа с выдачами
-    // ========================================
-
     public List<Loan> findAllLoans() {
 
         return loanRepository.findAll();
@@ -321,10 +308,6 @@ public class LibraryService {
                         today);
     }
 
-    // ========================================
-    // 4. Выдача книги
-    // ========================================
-
     @Transactional
     @PreAuthorize("hasAnyRole('LIBRARIAN','ADMIN')")
     public Loan issueBook(
@@ -337,25 +320,14 @@ public class LibraryService {
                     "Дата выдачи должна быть задана");
         }
 
-        // Проверка 1:
-        // Читатель существует
-
         Reader reader = readerRepository.findLockedById(cardNumber)
                 .orElseThrow(() -> new NotFoundException("Читатель не найден: " + cardNumber));
-
-        // Проверка 2:
-        // Книга существует
 
         Book book = bookRepository.findLockedById(isbn.value())
                 .filter(Book::isCatalogActive)
                 .orElseThrow(() -> new NotFoundException("Книга не найдена: " + isbn.value()));
 
-        // Получаем активные выдачи читателя
-
         List<Loan> active = activeLoans(cardNumber);
-
-        // Проверка 3:
-        // Нет просроченных выдач
 
         for (Loan loan : active) {
 
@@ -372,9 +344,6 @@ public class LibraryService {
             }
         }
 
-        // Проверка 4:
-        // Не превышен лимит книг
-
         if (active.size()
                 >= reader.getCategory().maxBooks()) {
 
@@ -385,17 +354,12 @@ public class LibraryService {
                             + reader.getCategory().maxBooks());
         }
 
-        // Проверка 5:
-        // Есть свободный экземпляр книги
-
         if (availableCopies(isbn) < 1) {
 
             throw new BookUnavailableException(
                     "Нет свободных экземпляров книги: "
                             + isbn.value());
         }
-
-        // Создаём выдачу
 
         LocalDate dueDate =
                 reader.getCategory().dueDate(date);
@@ -412,10 +376,6 @@ public class LibraryService {
         return saved;
     }
 
-    // ========================================
-    // 5. Возврат книги
-    // ========================================
-
     @Transactional
     @PreAuthorize("hasAnyRole('LIBRARIAN','ADMIN')")
     public Loan returnBook(
@@ -431,10 +391,6 @@ public class LibraryService {
                 saved.getBook().getTitle(), saved.getReader().getCardNumber()));
         return saved;
     }
-
-    // ========================================
-    // 6. Пакетная выдача книг
-    // ========================================
 
     @Transactional
     @PreAuthorize("hasAnyRole('LIBRARIAN','ADMIN')")

@@ -1,8 +1,5 @@
 package kg.course.library.domain;
 
-/**
- * Читательский билет.
- */
 public class ReaderCard {
 
     private final String number;
@@ -74,7 +71,7 @@ public class ReaderCard {
         return itemsOnHand;
     }
 
-    /** Два билета равны, если совпадают их номера. */
+    // Сравниваем билеты по номеру.
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -87,7 +84,7 @@ public class ReaderCard {
         return number.equals(other.number);
     }
 
-    /** hashCode считается по тому же полю, что и equals (по номеру). */
+    // Используем то же поле, что и в equals.
     @Override
     public int hashCode() {
         return number.hashCode();

@@ -1,4 +1,4 @@
--- Лабораторная №6: пользователи и роли. После V4 из лабораторной №5.
+-- Пользователи и роли для лабораторной 6.
 CREATE TABLE users (
   id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   username VARCHAR(80) NOT NULL UNIQUE,
@@ -11,6 +11,5 @@ CREATE TABLE users (
     (role IN ('LIBRARIAN','ADMIN') AND card_number IS NULL)
   )
 );
--- Существующие номера R-00001... используются для данных из №4;
--- новые регистрируемые пользователи получают R-10000 и далее.
+-- Старые читательские номера сохраняем, новые начинаются с R-10000.
 CREATE SEQUENCE reader_card_seq START WITH 10000 MINVALUE 10000 MAXVALUE 99999 NO CYCLE;

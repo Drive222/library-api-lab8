@@ -26,7 +26,7 @@ public class OpenLibraryClient {
         return fetch(isbn);
     }
 
-    /** Метод без кэша нужен только для честного benchmark последовательного/параллельного вызова. */
+    // Без кэша используем только для сравнения одиночных и пакетных запросов.
     @Retryable(predicate = OpenLibraryRetryPredicate.class, maxRetries = 2,
             delay = 250, multiplier = 2, maxDelay = 2000)
     public Optional<BookDetails> findByIsbnUncached(Isbn isbn) {

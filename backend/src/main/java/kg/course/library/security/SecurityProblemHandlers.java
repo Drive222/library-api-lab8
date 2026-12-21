@@ -26,7 +26,7 @@ public class SecurityProblemHandlers implements AuthenticationEntryPoint, Access
         response.setStatus(problem.getStatus());
         response.setCharacterEncoding("UTF-8");
         response.setContentType("application/problem+json");
-        // Стандартные поля RFC 9457; текст фиксированный и не содержит секретов.
+        // Возвращаем только безопасные данные об ошибке.
         response.getWriter().write("{\"type\":\"about:blank\",\"title\":\"" + status.getReasonPhrase()
                 + "\",\"status\":" + problem.getStatus() + ",\"detail\":\"" + detail + "\"}");
     }
