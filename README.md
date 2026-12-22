@@ -1,4 +1,4 @@
-﻿# Library API и React-клиент
+# Library API и React-клиент
 
 Проект разделён на два самостоятельных приложения:
 
@@ -16,7 +16,7 @@ Backend из корня проекта в PowerShell:
 ```powershell
 $env:DB_PASSWORD = "ваш-пароль-postgres"
 $env:ADMIN_USERNAME = "admin"
-$env:ADMIN_PASSWORD = "Admin12345"
+$env:ADMIN_PASSWORD = "replace-with-your-own-password"
 $env:JWT_SECRET = "your-local-secret-key-at-least-32-bytes-long"
 .\mvnw.cmd -pl backend spring-boot:run
 ```
