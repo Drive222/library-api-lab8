@@ -2,6 +2,7 @@
 package kg.course.library.web.page;
 
 import kg.course.library.domain.Isbn;
+import kg.course.library.domain.BookVersionConflictException;
 import kg.course.library.domain.ReaderCategory;
 import kg.course.library.entity.Book;
 import kg.course.library.entity.Loan;
@@ -16,6 +17,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -203,6 +205,18 @@ public class CatalogPageController {
 
             return "redirect:/books/" + isbn;
 
+        } catch (BookVersionConflictException ex) {
+            errors.reject("book.versionConflict",
+                    "Книгу уже изменили. Обновите страницу, чтобы загрузить актуальные данные, и повторите редактирование.");
+            model.addAttribute("editing", true);
+            model.addAttribute("version", version);
+            return "books/form";
+        } catch (OptimisticLockingFailureException ex) {
+            errors.reject("book.versionConflict",
+                    "Книгу уже изменили. Обновите страницу, чтобы загрузить актуальные данные, и повторите редактирование.");
+            model.addAttribute("editing", true);
+            model.addAttribute("version", version);
+            return "books/form";
         } catch (RuntimeException ex) {
             errors.reject("book.error", ex.getMessage());
             model.addAttribute("editing", true);
@@ -314,7 +328,7 @@ public class CatalogPageController {
 
         model.addAttribute("today", LocalDate.now());
 
-        return "loans/table :: loanTable";
+        return "loans/board :: loanBoard";
     }
 
     @PostMapping("/loans/{id}/return")
@@ -339,7 +353,7 @@ public class CatalogPageController {
 
         model.addAttribute("today", LocalDate.now());
 
-        return "loans/table :: loanTable";
+        return "loans/board :: loanBoard";
     }
 
     @GetMapping("/me/loans")

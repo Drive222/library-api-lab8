@@ -40,6 +40,9 @@ public interface LoanRepository
             LocalDate date);
 
     @EntityGraph(attributePaths = {"book", "reader"})
+    List<Loan> findByReturnedOnIsNullAndDueOn(LocalDate dueOn);
+
+    @EntityGraph(attributePaths = {"book", "reader"})
     List<Loan> findByReader_CardNumberOrderByIssuedOnDesc(String cardNumber);
 
     boolean existsByBook_Isbn(String isbn);

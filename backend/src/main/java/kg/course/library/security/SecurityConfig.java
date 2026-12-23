@@ -85,8 +85,12 @@ public class SecurityConfig {
     @Order(2)
     public SecurityFilterChain webSecurityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(a -> a
-                .requestMatchers("/login", "/css/**", "/js/**", "/error/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-                .requestMatchers("/books/new", "/books/*/edit", "/books/*/delete", "/books/*/delete/**")
+                .requestMatchers("/login", "/css/**", "/js/**", "/error/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**", "/ws").permitAll()
+                .requestMatchers("/books/new", "/books/*/edit")
+                    .hasAnyRole("LIBRARIAN", "ADMIN")
+                .requestMatchers(HttpMethod.POST, "/books")
+                    .hasAnyRole("LIBRARIAN", "ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/books/*")
                     .hasAnyRole("LIBRARIAN", "ADMIN")
                 .requestMatchers("/loans", "/loans/**", "/reports", "/reports/**")
                     .hasAnyRole("LIBRARIAN", "ADMIN")

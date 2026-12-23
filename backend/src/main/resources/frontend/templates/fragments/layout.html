@@ -15,6 +15,7 @@
  <a th:if="${isStaff}" th:href="@{/reports}">Отчёты</a>
  <a th:if="${isReader}" th:href="@{/me/loans}">Мои книги</a></nav>
  <div class="user"><span th:text="${username}"></span><form th:action="@{/logout}" method="post"><button class="linkbtn">Выйти</button></form></div>
+ <div th:if="${isReader}" id="readerNotifications" aria-live="polite"></div>
 </header>
 <footer th:fragment="footer">Информационная система библиотеки · Лабораторная работа № 8</footer>
 </body></html>

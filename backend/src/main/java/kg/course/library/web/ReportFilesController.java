@@ -2,10 +2,15 @@ package kg.course.library.web;
 import kg.course.library.service.OverdueReportScheduler;
 import org.springframework.http.*; import org.springframework.web.bind.annotation.*;
 import java.nio.file.*; import java.util.*; import java.io.IOException; import java.net.URLDecoder; import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 @RestController @RequestMapping("/api/reports/files")
 public class ReportFilesController {
  private final OverdueReportScheduler scheduler;
  public ReportFilesController(OverdueReportScheduler s){scheduler=s;}
+ @PostMapping public Map<String,String> generate()throws IOException{
+  Path file=scheduler.write(LocalDate.now());
+  return Map.of("filename",file.getFileName().toString());
+ }
  @GetMapping public List<String> list()throws IOException{
   try(var stream=Files.list(scheduler.dir())){return stream.filter(Files::isRegularFile).map(p->p.getFileName().toString()).sorted().toList();}
  }

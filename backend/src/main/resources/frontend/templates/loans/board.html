@@ -1,0 +1,13 @@
+<section xmlns:th="http://www.thymeleaf.org" th:fragment="loanBoard" id="loanBoard">
+    <h1>Выдачи книг</h1>
+    <div class="panel">
+        <h2>Выдать книгу</h2>
+        <p class="error" th:if="${operationError}" th:text="${operationError}"></p>
+        <form hx-post="/loans/issue" hx-target="#loanBoard" hx-swap="outerHTML">
+            <input name="cardNumber" placeholder="Номер билета R-00000" required>
+            <input name="isbn" placeholder="ISBN книги" required>
+            <button>Выдать</button>
+        </form>
+    </div>
+    <div th:replace="~{loans/table :: loanTable}"></div>
+</section>

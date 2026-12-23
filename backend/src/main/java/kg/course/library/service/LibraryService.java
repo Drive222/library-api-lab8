@@ -174,7 +174,8 @@ public class LibraryService {
     public Book updateBook(Isbn isbn, String title, int year, int copies, long expectedVersion) {
         Book book = getBook(isbn);
         if (book.getVersion() != expectedVersion) {
-            throw new BookVersionConflictException("Книга уже изменена: обновите данные и повторите запрос");
+            throw new BookVersionConflictException(
+                    "Книгу уже изменили. Обновите страницу, чтобы загрузить актуальные данные, и повторите редактирование.");
         }
         long active = loanRepository.countByBook_IsbnAndReturnedOnIsNull(isbn.value());
         if (copies < active) {
